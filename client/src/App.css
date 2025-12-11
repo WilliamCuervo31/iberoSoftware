@@ -1,0 +1,212 @@
+/* ====== Variables y reset suave ====== */
+:root{
+  /* --- Paleta de Grises (Zinc - Profesional) --- */
+  --bg: #09090b;           /* Zinc-950: Fondo muy oscuro */
+  --panel: #18181b;        /* Zinc-900: Paneles */
+  --panel-2: #27272a;      /* Zinc-800: Paneles secundarios */
+  --text: #f4f4f5;         /* Zinc-100: Texto principal */
+  --muted: #a1a1aa;        /* Zinc-400: Texto secundario */
+
+  /* --- Morado (Primario - Acción Principal) --- */
+  --primary: #a855f7;      /* Purple-500 */
+  --primary-2:#7c3aed;     /* Violet-600 */
+  --ring: rgba(168, 85, 247, 0.5); /* Resplandor morado */
+
+  /* --- Naranja (Acento - Editar/Destacar) --- */
+  --accent: #f97316;       /* Orange-500 */
+  --accent-light: #fdba74; /* Orange-300 */
+
+  /* --- Estado (Eliminar) --- */
+  --danger:#ef4444;        /* Red-500 (Mantenemos rojo por UX estándar) */
+  
+  --shadow: 0 10px 30px rgba(0,0,0,0.6);
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root{
+  height: 100%;
+  margin: 0;
+  /* Fondo radial gris profundo */
+  background: radial-gradient(1200px 1200px at 10% 10%, #27272a 0%, #09090b 45%, #000000 100%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* ====== Contenedor principal ====== */
+.App{
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: var(--radius);
+  /* Fondo gris con blur */
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.8), rgba(9, 9, 11, 0.85));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.08); /* Borde sutil */
+}
+
+/* ====== Formulario (card) ====== */
+.datos{
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(12, 1fr);
+  padding: 22px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(39, 39, 42, 0.5), rgba(24, 24, 27, 0.35));
+  border: 1px solid rgba(255,255,255,.05);
+}
+
+.datos label{
+  grid-column: span 6;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.datos input{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,.1);
+  background: #09090b; /* Fondo input muy oscuro */
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .04s ease-in;
+}
+
+.datos input::placeholder{ color: #52525b; }
+
+.datos input:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring); /* Glow morado */
+  transform: translateY(-1px);
+}
+
+/* Botón principal (MORADO) */
+.datos > button{
+  grid-column: 1 / -1;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #fff; /* Texto blanco para contraste con morado */
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 100%);
+  cursor: pointer;
+  transition: transform .08s ease, filter .15s ease, box-shadow .15s ease;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35); /* Sombra morada */
+}
+
+.datos > button:hover{ filter: brightness(1.1); }
+.datos > button:active{ transform: translateY(1px) scale(.99); }
+
+/* ====== Tabla ====== */
+.tabla-container{
+  margin-top: 26px;
+  padding: 16px;
+  background: rgba(9, 9, 11, 0.5);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.06);
+  overflow: auto;
+}
+
+.tabla-registros{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.tabla-registros thead th{
+  text-align: left;
+  font-size: .9rem;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 14px 12px;
+  position: sticky;
+  top: 0;
+  background: rgba(9, 9, 11, 0.95);
+  backdrop-filter: blur(4px);
+  border-bottom: 2px solid rgba(255,255,255,.05);
+}
+
+.tabla-registros tbody td{
+  padding: 14px 12px;
+  border-top: 1px solid rgba(255,255,255,.04);
+  color: #e4e4e7;
+}
+
+/* Zebra + hover */
+.tabla-registros tbody tr:nth-child(odd){
+  background: rgba(39, 39, 42, 0.3);
+}
+.tabla-registros tbody tr:hover{
+  background: rgba(168, 85, 247, 0.08); /* Hover morado muy sutil */
+  transition: background .15s ease;
+}
+
+/* ====== Botones de acción ====== */
+.btn-editar,
+.btn-eliminar{
+  appearance: none;
+  border: 1px solid transparent;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  margin-right: 8px;
+}
+
+/* Botón Editar (NARANJA) */
+.btn-editar{
+  color: #431407; /* Texto café oscuro para contraste */
+  background: linear-gradient(180deg, var(--accent-light), var(--accent));
+  border-color: rgba(249, 115, 22, 0.5);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+.btn-editar:hover{ filter: brightness(1.1); }
+.btn-editar:active{ transform: translateY(1px) scale(.99); }
+
+/* Botón Eliminar (Gris Oscuro / Rojo Sutil) */
+/* Nota: Para ser profesional, el borrar debe indicar peligro, pero lo haremos elegante */
+.btn-eliminar{
+  color: #fee2e2;
+  background: linear-gradient(180deg, #3f3f46, #27272a); /* Gris metálico */
+  border: 1px solid #7f1d1d; /* Borde rojo oscuro */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.btn-eliminar:hover{
+  background: linear-gradient(180deg, #ef4444, #dc2626); /* Se vuelve rojo al hover */
+  border-color: #ef4444;
+  color: white;
+}
+.btn-eliminar:active{ transform: translateY(1px) scale(.99); }
+
+/* ====== Microdetalles ====== */
+::-webkit-scrollbar{
+  height: 10px; width: 10px;
+}
+::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg, #52525b, #3f3f46);
+  border-radius: 10px;
+  border: 2px solid #09090b;
+}
+::-webkit-scrollbar-track{
+  background: #09090b;
+  border-radius: 10px;
+}
+
+/* ====== Responsivo ====== */
+@media (max-width: 880px){
+  .datos label{ grid-column: span 12; }
+}
+
+@media (max-width: 520px){
+  .App{ margin: 18px auto; padding: 16px; }
+  .datos{ padding: 16px; }
+  .tabla-container{ padding: 10px; }
+  .btn-editar, .btn-eliminar{ padding: 8px 12px; }
+}
